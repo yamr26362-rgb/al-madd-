@@ -1,0 +1,45 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "users": {
+   ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || root.child('users').child(auth.uid).child('role').val()==='staff' || root.child('users').child(auth.uid).child('role').val()==='bot')",
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid",
+    ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || (auth.uid === $uid && !root.child('users').exists() && newData.child('role').val()==='owner'))",
+    ".validate": "newData.hasChildren(['name','role'])"
+   }
+  },
+  "products": {
+   ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || root.child('users').child(auth.uid).child('role').val()==='staff' || root.child('users').child(auth.uid).child('role').val()==='bot')",
+   ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner')",
+   "$pid": {
+    ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head')"
+   }
+  },
+  "batches": {
+   ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || root.child('users').child(auth.uid).child('role').val()==='staff' || root.child('users').child(auth.uid).child('role').val()==='bot')",
+   ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner')",
+   "$pid": {
+    "$bid": {
+     ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || (root.child('users').child(auth.uid).child('role').val()==='staff' && newData.exists() && (!data.exists() || (newData.child('exp').val()===data.child('exp').val() && newData.child('no').val()===data.child('no').val() && newData.child('init').val()===data.child('init').val()))))"
+    }
+   }
+  },
+  "log": {
+   ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || root.child('users').child(auth.uid).child('role').val()==='staff' || root.child('users').child(auth.uid).child('role').val()==='bot')",
+   ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner')",
+   "$id": {
+    ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || root.child('users').child(auth.uid).child('role').val()==='staff') && !data.exists() && newData.exists()"
+   }
+  },
+  "settings": {
+   ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head' || root.child('users').child(auth.uid).child('role').val()==='staff' || root.child('users').child(auth.uid).child('role').val()==='bot')",
+   ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='manager' || root.child('users').child(auth.uid).child('role').val()==='head')"
+  },
+  "alertsSent": {
+   ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='bot')",
+   ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val()==='owner' || root.child('users').child(auth.uid).child('role').val()==='bot')"
+  }
+ }
+}
