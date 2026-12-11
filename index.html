@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Al-Madad">
 <script>
 // ===== Settings: put your OneSignal App ID between the quotes after you create it =====
-window.CFG={ONESIGNAL_APP_ID:'',firebase:{apiKey:"AIzaSyADC7SXxckqIpLDAMYuD2rUx_5XBsOWVak",authDomain:"al-madd.firebaseapp.com",databaseURL:"https://al-madd-default-rtdb.firebaseio.com",projectId:"al-madd",storageBucket:"al-madd.firebasestorage.app",messagingSenderId:"393818468091",appId:"1:393818468091:web:e7a356600e60f482ce4a5e"}};
+window.CFG={ONESIGNAL_APP_ID:'b94a2615-39f0-4ed2-82d8-b560ae4cc016',firebase:{apiKey:"AIzaSyADC7SXxckqIpLDAMYuD2rUx_5XBsOWVak",authDomain:"al-madd.firebaseapp.com",databaseURL:"https://al-madd-default-rtdb.firebaseio.com",projectId:"al-madd",storageBucket:"al-madd.firebasestorage.app",messagingSenderId:"393818468091",appId:"1:393818468091:web:e7a356600e60f482ce4a5e"}};
 </script><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -256,7 +256,7 @@ try{const uid=await FB.create(u,p);await FB.set(FB.ref(FB.db,'users/'+uid),{name
 const setRole=(id,r)=>FB.update(FB.ref(FB.db,'users/'+id),{role:r}).catch(()=>toast(t('perm')));
 load();showLogin();
 $('#dlg').addEventListener('close',()=>setTimeout(flush,0));document.addEventListener('focusout',()=>setTimeout(flush,600));
-window.OneSignalDeferred=window.OneSignalDeferred||[];if(window.CFG&&CFG.ONESIGNAL_APP_ID)OneSignalDeferred.push(async O=>{await O.init({appId:CFG.ONESIGNAL_APP_ID,serviceWorkerPath:'OneSignalSDKWorker.js'})});
+window.OneSignalDeferred=window.OneSignalDeferred||[];if(window.CFG&&CFG.ONESIGNAL_APP_ID)OneSignalDeferred.push(async O=>{const base=location.pathname.replace(/[^/]*$/,'');await O.init({appId:CFG.ONESIGNAL_APP_ID,serviceWorkerPath:base.slice(1)+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:base}})});
 </script>
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
